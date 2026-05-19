@@ -16,7 +16,10 @@ router.use(function (req, res, next) {
 router.get("/", function (req, res, next) {
   request.get(nowPlayingUrl, (error, response, body) => {
     const parsedData = JSON.parse(body);
-    res.render("index", { parsedData: parsedData.results });
+    res.render("index", {
+      parsedData: parsedData.results,
+      title: "Now Playing",
+    });
   });
 });
 
@@ -27,6 +30,30 @@ router.get("/movies/:id", function (req, res, next) {
   request.get(thisMovieUrl, (error, response, body) => {
     const parsedData = JSON.parse(body);
     res.render("single-movie", { parsedData: parsedData });
+  });
+});
+
+router.post("/search", function (req, res, next) {
+  const searchTerm = encodeURI(req.body.movieSearch);
+  const cat = req.body.cat;
+  const movieUrl = `${apiBaseUrl}/search/${cat}?query=${searchTerm}&api_key=${apiKey}`;
+
+  request.get(movieUrl, (error, response, body) => {
+    const parsedData = JSON.parse(body);
+
+    if (cat === "person") {
+      parsedData.results = parsedData.results.reduce((acc, result) => {
+        const knownForMovies = result.known_for.filter(
+          (item) => item.media_type === "movie",
+        );
+        return acc.concat(knownForMovies);
+      }, []);
+    }
+
+    res.render("index", {
+      parsedData: parsedData.results,
+      title: "Search Results",
+    });
   });
 });
 
