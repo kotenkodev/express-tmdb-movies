@@ -10,9 +10,17 @@
     <div class="container">
       <div class="row">
         <div class="col-sm-12">
-          <h1></h1>
+          <h1>Now Playing</h1>
         </div>
-        <div class="col-sm-12"></div>
+        <div class="col-sm-12">
+          <% parsedData.forEach((movie) => { %>
+            <div class="col-md-3 col-sm-4 poster">
+             <a href="/movies/<%= movie.id %>">
+               <img src="<%= imageBaseUrl + movie.poster_path %>" alt="movie poster" class="img-responsive">
+             </a>
+            </div>
+          <% }) %>
+        </div>
       </div>
     </div>
   </body>
