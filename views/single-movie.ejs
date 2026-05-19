@@ -45,11 +45,15 @@
 			Budget - $<%= parsedData.budget %><br>
 			Revenue - $<%= parsedData.revenue %><br>
 			Release Date - <%= parsedData.release_date %><br>
-			Production Companies - 
+			Production Companies:
 			<% if (parsedData.production_companies && parsedData.production_companies.length > 0) { %>
-				<%= parsedData.production_companies.map(company => company.name).join(", ") %>
+				<ul>
+				<% parsedData.production_companies.forEach(company => { %>
+					<li><%= company.name %></li>
+				<% }) %>
+				</ul>
 			<% } else { %>
-				N/A
+				<p>N/A</p>
 			<% } %>
 	      </div>
 	      <div class="modal-footer">
