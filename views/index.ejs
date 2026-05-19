@@ -10,17 +10,21 @@
     <div class="container">
       <div class="row">
         <div class="col-sm-12">
-          <h1><%= title %></h1>
+          <h1 class="text-center"><%= title %></h1>
         </div>
-        <div class="col-sm-12">
-          <% parsedData.forEach((movie) => { %>
-            <div class="col-md-3 col-sm-4 poster">
-             <a href="/movies/<%= movie.id %>">
-               <img src="<%= imageBaseUrl + movie.poster_path %>" alt="movie poster" class="img-responsive">
-             </a>
-            </div>
-          <% }) %>
-        </div>
+      </div>
+      <div class="row">
+        <% parsedData.forEach((movie) => { %>
+          <div class="col-lg-3 col-md-4 col-sm-6 movie-card">
+            <a href="/movies/<%= movie.id %>">
+              <% if (movie.poster_path) { %>
+                <img src="<%= imageBaseUrl + movie.poster_path %>" alt="<%= movie.title %>" class="img-responsive center-block">
+              <% } else { %>
+                <img src="https://via.placeholder.com/300x450?text=No+Poster" alt="No Poster" class="img-responsive center-block">
+              <% } %>
+            </a>
+          </div>
+        <% }) %>
       </div>
     </div>
   </body>
