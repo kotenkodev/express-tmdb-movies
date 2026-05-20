@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Error</title>
+    <%- include("head") %>
+  </head>
+  <body>
+    <%- include("navbar") %>
+    <div class="container text-center">
+      <h1 class="single-movie-title" style="font-size: 60px;"><%= error.status %></h1>
+      <h2><%= message %></h2>
+      <div class="text-left" style="background: #222; padding: 20px; border-radius: 8px; margin-top: 30px;">
+        <pre style="background: transparent; border: none; color: #aaa;"><%= error.stack %></pre>
+      </div>
+      <a href="/" class="btn btn-danger btn-lg" style="margin-top: 30px;">Back to Home</a>
+    </div>
+  </body>
+</html>

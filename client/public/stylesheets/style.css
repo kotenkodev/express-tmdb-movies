@@ -1,0 +1,189 @@
+body {
+  background-color: #141414;
+  color: #fff;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-top: 100px;
+  padding-bottom: 50px;
+}
+
+/* Global Transitions and Focus */
+a,
+button,
+.btn,
+input,
+select {
+  transition: all 0.3s ease;
+}
+
+*:focus {
+  outline: none !important;
+}
+
+/* Navbar */
+.navbar-default {
+  background-color: #000;
+  border: none;
+  border-radius: 0;
+  padding: 10px 0;
+}
+
+.navbar-default .navbar-brand {
+  color: #e50914;
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.navbar-default .navbar-brand:hover,
+.navbar-default .navbar-brand:focus {
+  color: #ff0000;
+}
+
+.navbar-default .navbar-nav > li > a {
+  color: #fff;
+  font-weight: 500;
+}
+
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus {
+  color: #b3b3b3;
+  background-color: transparent !important;
+}
+
+#search-form {
+  margin-top: 5px;
+}
+
+#search-form input[type="text"],
+#search-form select {
+  background-color: #333;
+  border: 1px solid #444;
+  color: #fff;
+  border-radius: 4px;
+  padding: 6px 12px;
+}
+
+#search-form input[type="text"]:focus,
+#search-form select:focus {
+  border-color: #e50914;
+  box-shadow: 0 0 5px rgba(229, 9, 20, 0.5);
+}
+
+/* Buttons Theme Override */
+.btn-primary,
+.btn-danger,
+.btn-details {
+  background-color: #e50914 !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.btn-primary:hover,
+.btn-danger:hover,
+.btn-details:hover,
+.btn-primary:focus,
+.btn-danger:focus,
+.btn-details:focus,
+.btn-primary:active,
+.btn-danger:active,
+.btn-details:active,
+.btn-primary.active,
+.btn-danger.active,
+.btn-details.active {
+  background-color: #ff0000 !important;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.6) !important;
+  color: #fff !important;
+}
+
+/* Home Page */
+h1 {
+  margin: 30px 0;
+  font-weight: bold;
+}
+
+.movie-card {
+  margin-bottom: 30px;
+  transition: transform 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+  z-index: 10;
+}
+
+.movie-card img {
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Single Movie Page */
+.single-movie-container {
+  margin-top: 40px;
+}
+
+.single-movie-title {
+  font-family: "Metamorphous", cursive;
+  color: #e50914;
+  margin-bottom: 10px;
+}
+
+.single-movie-tagline {
+  font-style: italic;
+  color: #b3b3b3;
+  margin-bottom: 30px;
+}
+
+.movie-poster-large {
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  margin-bottom: 30px;
+}
+
+.overview-header {
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 20px;
+  border-bottom: 2px solid #e50914;
+  display: inline-block;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+}
+
+.single-movie-overview {
+  font-family: "Swanky and Moo Moo", cursive;
+  font-size: 24px;
+  line-height: 1.4;
+  color: #eee;
+}
+
+.btn-details {
+  margin-top: 20px;
+  padding: 12px 30px;
+}
+
+/* Modal */
+.modal-content {
+  background-color: #181818;
+  color: #fff;
+  border: 1px solid #333;
+}
+
+.modal-header {
+  border-bottom: 1px solid #333;
+}
+
+.modal-footer {
+  border-top: 1px solid #333;
+}
+
+.modal-body ul {
+  padding-left: 20px;
+}
+
+.modal-body a {
+  color: #e50914;
+}
