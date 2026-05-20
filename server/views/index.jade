@@ -1,5 +1,33 @@
 extends layout
 
 block content
-  h1= title
-  p Welcome to #{title}
+  .row
+    .col-sm-12
+      h1.text-center Movie API Documentation
+      p.lead.text-center Welcome to the Movie API. This server provides movie data to the client application.
+      
+      h2.overview-header Available Endpoints
+      .list-group
+        .list-group-item(style="background: #181818; border-color: #333; color: #eee;")
+          h4.list-group-item-heading 
+            span.label.label-primary GET
+            |  /
+          p.list-group-item-text This documentation page.
+        
+        .list-group-item(style="background: #181818; border-color: #333; color: #eee;")
+          h4.list-group-item-heading 
+            span.label.label-success GET
+            |  /movie/top_rated
+          p.list-group-item-text Returns a list of top rated movies.
+          
+        .list-group-item(style="background: #181818; border-color: #333; color: #eee;")
+          h4.list-group-item-heading 
+            span.label.label-success GET
+            |  /movie/:id
+          p.list-group-item-text Returns details for a specific movie.
+          
+        .list-group-item(style="background: #181818; border-color: #333; color: #eee;")
+          h4.list-group-item-heading 
+            span.label.label-info POST
+            |  /search
+          p.list-group-item-text Search for movies or people.

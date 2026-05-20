@@ -1,12 +1,97 @@
 body {
-  padding: 50px;
-  font:
-    14px "Lucida Grande",
-    Helvetica,
-    Arial,
-    sans-serif;
+  background-color: #141414;
+  color: #fff;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-top: 80px;
+  padding-bottom: 50px;
 }
 
-a {
-  color: #00b7ff;
+/* Global Transitions and Focus */
+a,
+button,
+.btn,
+input,
+select {
+  transition: all 0.3s ease;
+}
+
+*:focus {
+  outline: none !important;
+}
+
+/* Navbar */
+.navbar-default {
+  background-color: #000;
+  border: none;
+  border-radius: 0;
+  padding: 10px 0;
+}
+
+.navbar-default .navbar-brand {
+  color: #e50914;
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.navbar-default .navbar-brand:hover,
+.navbar-default .navbar-brand:focus {
+  color: #ff0000;
+}
+
+.navbar-default .navbar-nav > li > a {
+  color: #fff;
+  font-weight: 500;
+}
+
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus {
+  color: #b3b3b3;
+  background-color: transparent !important;
+}
+
+/* Buttons Theme Override */
+.btn-primary,
+.btn-danger {
+  background-color: #e50914 !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.btn-primary:hover,
+.btn-danger:hover {
+  background-color: #ff0000 !important;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.6) !important;
+}
+
+/* Page Titles */
+h1 {
+  margin: 30px 0;
+  font-weight: bold;
+  color: #e50914;
+}
+
+.container {
+  max-width: 900px;
+}
+
+.code-block {
+  background-color: #222;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  color: #aaa;
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+pre {
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 0;
+  margin: 0;
 }

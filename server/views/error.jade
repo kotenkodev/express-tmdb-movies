@@ -1,6 +1,10 @@
 extends layout
 
 block content
-  h1= message
-  h2= error.status
-  pre #{error.stack}
+  .row.text-center
+    .col-sm-12
+      h1.single-movie-title(style="font-size: 80px;")= error.status
+      h2= message
+      .code-block.text-left
+        pre= error.stack
+      a.btn.btn-danger.btn-lg(href="/", style="margin-top: 30px;") Back to Docs
