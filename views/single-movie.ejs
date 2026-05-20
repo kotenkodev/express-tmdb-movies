@@ -5,27 +5,29 @@
 </head>
 <body>
 	<%- include("navbar") %>
-	<div class="container">
+	<div class="container single-movie-container">
 		<div class="row">
-			<div class="col-sm-8 col-sm-offset-2 text-center">
+			<div class="col-md-5">
+				<a href="<%= parsedData.homepage %>" target="_blank">
+					<img src="<%= imageBaseUrl + parsedData.poster_path %>" alt="movie poster" class="movie-poster-large center-block">
+				</a>
+			</div>
+			<div class="col-md-7">
 				<h1 class="single-movie-title">
 					<%= parsedData.title %>
 				</h1>
 				
-				<h3 class="single-movie-title">
+				<h3 class="single-movie-tagline">
 					<%= parsedData.tagline %>
 				</h3>
 				
-				<a href="<%= parsedData.homepage %>" target="_blank">
-					<img src="<%= imageBaseUrl + parsedData.poster_path %>" alt="movie poster" >
-				</a>
-				
-				<p class="overview-header">Movie Synopsis: <span class="single-movie-overview">
+				<p class="overview-header">Movie Synopsis</p>
+				<p class="single-movie-overview">
 					<%= parsedData.overview %> 
-				</span></p>
+				</p>
 
 				<!-- Button trigger modal -->
-				<button type="button" class="btn btn-primary btn-lg" data-toggle="modal" data-target="#myModal">
+				<button type="button" class="btn btn-primary btn-lg btn-details" data-toggle="modal" data-target="#myModal">
 					More Details
 				</button>
 			</div>
@@ -41,11 +43,11 @@
 	        <h4 class="modal-title" id="myModalLabel">Movie Information</h4>
 	      </div>
 	      <div class="modal-body">
-			<a href="https://www.imdb.com/title/<%= parsedData.imdb_id %>/" target="_blank">IMDB Link</a><br>
-			Budget - $<%= parsedData.budget %><br>
-			Revenue - $<%= parsedData.revenue %><br>
-			Release Date - <%= parsedData.release_date %><br>
-			Production Companies:
+			<p><strong>IMDB Link:</strong> <a href="https://www.imdb.com/title/<%= parsedData.imdb_id %>/" target="_blank">View on IMDB</a></p>
+			<p><strong>Budget:</strong> $<%= parsedData.budget.toLocaleString() %></p>
+			<p><strong>Revenue:</strong> $<%= parsedData.revenue.toLocaleString() %></p>
+			<p><strong>Release Date:</strong> <%= parsedData.release_date %></p>
+			<p><strong>Production Companies:</strong></p>
 			<% if (parsedData.production_companies && parsedData.production_companies.length > 0) { %>
 				<ul>
 				<% parsedData.production_companies.forEach(company => { %>
@@ -58,7 +60,6 @@
 	      </div>
 	      <div class="modal-footer">
 	        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-	        <button type="button" class="btn btn-primary">Save changes</button>
 	      </div>
 	    </div>
 	  </div>
