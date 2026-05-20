@@ -6,6 +6,15 @@ body {
   padding-bottom: 50px;
 }
 
+/* Global Transitions and Focus */
+a, button, .btn, input, select {
+  transition: all 0.3s ease;
+}
+
+*:focus {
+  outline: none !important;
+}
+
 /* Navbar */
 .navbar-default {
   background-color: #000;
@@ -22,7 +31,8 @@ body {
   letter-spacing: 2px;
 }
 
-.navbar-default .navbar-brand:hover {
+.navbar-default .navbar-brand:hover,
+.navbar-default .navbar-brand:focus {
   color: #ff0000;
 }
 
@@ -31,15 +41,18 @@ body {
   font-weight: 500;
 }
 
-.navbar-default .navbar-nav > li > a:hover {
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus {
   color: #b3b3b3;
+  background-color: transparent !important;
 }
 
 #search-form {
   margin-top: 5px;
 }
 
-#search-form input[type="text"] {
+#search-form input[type="text"],
+#search-form select {
   background-color: #333;
   border: 1px solid #444;
   color: #fff;
@@ -47,10 +60,28 @@ body {
   padding: 6px 12px;
 }
 
-#search-form select {
-  background-color: #333;
-  color: #fff;
-  border: 1px solid #444;
+#search-form input[type="text"]:focus,
+#search-form select:focus {
+  border-color: #e50914;
+  box-shadow: 0 0 5px rgba(229, 9, 20, 0.5);
+}
+
+/* Buttons Theme Override */
+.btn-primary, .btn-danger, .btn-details {
+  background-color: #e50914 !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.btn-primary:hover, .btn-danger:hover, .btn-details:hover,
+.btn-primary:focus, .btn-danger:focus, .btn-details:focus,
+.btn-primary:active, .btn-danger:active, .btn-details:active,
+.btn-primary.active, .btn-danger.active, .btn-details.active {
+  background-color: #ff0000 !important;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.6) !important;
+  color: #fff !important;
 }
 
 /* Home Page */
@@ -117,15 +148,7 @@ h1 {
 
 .btn-details {
   margin-top: 20px;
-  background-color: #e50914;
-  border: none;
   padding: 12px 30px;
-  font-weight: bold;
-  text-transform: uppercase;
-}
-
-.btn-details:hover {
-  background-color: #ff0000;
 }
 
 /* Modal */
