@@ -6,28 +6,150 @@ block content
       h1.text-center Movie API Documentation
       p.lead.text-center Welcome to the Movie API. This server provides movie data to the client application.
       
+      .alert.alert-info
+        strong Authentication Required:
+        |  All requests except this documentation page require an 
+        code api_key
+        |  query parameter.
+
       h2.overview-header Available Endpoints
+      
       .list-group
-        .list-group-item(style="background: #181818; border-color: #333; color: #eee;")
-          h4.list-group-item-heading 
+        //- Home
+        .list-group-item
+          .endpoint-header
             span.label.label-primary GET
-            |  /
-          p.list-group-item-text This documentation page.
+            h4 /
+          .endpoint-details
+            p This documentation page.
         
-        .list-group-item(style="background: #181818; border-color: #333; color: #eee;")
-          h4.list-group-item-heading 
+        //- Now Playing
+        .list-group-item
+          .endpoint-header
             span.label.label-success GET
-            |  /movie/top_rated
-          p.list-group-item-text Returns a list of top rated movies.
+            h4 /movie/now_playing
+          .endpoint-details
+            p Returns a list of now playing movies.
+            h5 Parameters
+            ul
+              li 
+                code api_key
+                |  (required) - Your API key.
+              li 
+                code page
+                |  (optional) - Page number (default: 1).
+              li 
+                code limit
+                |  (optional) - Results per page (default: 20).
           
-        .list-group-item(style="background: #181818; border-color: #333; color: #eee;")
-          h4.list-group-item-heading 
+        //- Top Rated
+        .list-group-item
+          .endpoint-header
             span.label.label-success GET
-            |  /movie/:id
-          p.list-group-item-text Returns details for a specific movie.
+            h4 /movie/top_rated
+          .endpoint-details
+            p Returns a list of top rated movies.
+            h5 Parameters
+            ul
+              li 
+                code api_key
+                |  (required) - Your API key.
+              li 
+                code page
+                |  (optional) - Page number (default: 1).
+              li 
+                code limit
+                |  (optional) - Results per page (default: 20).
+
+        //- Movie ID
+        .list-group-item
+          .endpoint-header
+            span.label.label-success GET
+            h4 /movie/:movieId
+          .endpoint-details
+            p Returns details for a specific movie.
+            h5 Path Parameters
+            ul
+              li 
+                code movieId
+                |  (required) - The ID of the movie.
+            h5 Query Parameters
+            ul
+              li 
+                code api_key
+                |  (required) - Your API key.
+
+        //- POST Rating
+        .list-group-item
+          .endpoint-header
+            span.label.label-warning POST
+            h4 /movie/:movieId/rating
+          .endpoint-details
+            p Submit a rating for a movie.
+            h5 Path Parameters
+            ul
+              li 
+                code movieId
+                |  (required) - The ID of the movie.
+            h5 Query Parameters
+            ul
+              li 
+                code api_key
+                |  (required) - Your API key.
+            h5 Body (application/json)
+            .code-block
+              pre.
+                {
+                  "rating": 8.5
+                }
+            p.text-muted Rating must be between 0.5 and 10.
+
+        //- DELETE Rating
+        .list-group-item
+          .endpoint-header
+            span.label.label-warning DELETE
+            h4 /movie/:movieId/rating
+          .endpoint-details
+            p Delete a rating for a movie.
+            h5 Path Parameters
+            ul
+              li 
+                code movieId
+                |  (required) - The ID of the movie.
+            h5 Query Parameters
+            ul
+              li 
+                code api_key
+                |  (required) - Your API key.
           
-        .list-group-item(style="background: #181818; border-color: #333; color: #eee;")
-          h4.list-group-item-heading 
-            span.label.label-info POST
-            |  /search
-          p.list-group-item-text Search for movies or people.
+        //- Search Movie
+        .list-group-item
+          .endpoint-header
+            span.label.label-info GET
+            h4 /search/movie
+          .endpoint-details
+            p Search for movies by text query.
+            h5 Query Parameters
+            ul
+              li 
+                code api_key
+                |  (required) - Your API key.
+              li 
+                code query
+                |  (required) - The text to search for in titles and overviews.
+
+        //- Search Person
+        .list-group-item
+          .endpoint-header
+            span.label.label-info GET
+            h4 /search/person
+          .endpoint-details
+            p Search for people by text query.
+            h5 Query Parameters
+            ul
+              li 
+                code api_key
+                |  (required) - Your API key.
+              li 
+                code query
+                |  (required) - The name of the person to search for.

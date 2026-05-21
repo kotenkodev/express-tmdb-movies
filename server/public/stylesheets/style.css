@@ -95,3 +95,47 @@ pre {
   padding: 0;
   margin: 0;
 }
+
+.list-group-item {
+  background-color: #181818 !important;
+  border-color: #333 !important;
+  color: #eee !important;
+  margin-bottom: 10px;
+  border-radius: 4px !important;
+}
+
+.endpoint-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.endpoint-header h4 {
+  margin: 0;
+}
+
+.endpoint-details h5 {
+  color: #e50914;
+  margin-top: 15px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.endpoint-details ul {
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+
+code {
+  background-color: #333;
+  color: #e50914;
+  border: 1px solid #444;
+}
+
+.alert-info {
+  background-color: #1a2a3a;
+  border-color: #2a4a6a;
+  color: #8ab4f8;
+}
