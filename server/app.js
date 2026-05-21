@@ -8,30 +8,10 @@ const helmet = require("helmet");
 var indexRouter = require("./routes/index");
 
 var app = express();
-app.use(
-  helmet({
-    contentSecurityPolicy: {
-      directives: {
-        defaultSrc: ["'self'"],
-        scriptSrc: [
-          "'self'",
-          "https://ajax.googleapis.com",
-          "https://maxcdn.bootstrapcdn.com",
-        ],
-        styleSrc: [
-          "'self'",
-          "https://maxcdn.bootstrapcdn.com",
-          "https://fonts.googleapis.com",
-        ],
-        fontSrc: ["'self'", "https://fonts.gstatic.com"],
-        imgSrc: ["'self'", "data:", "https://image.tmdb.org"],
-      },
-    },
-  }),
-);
+app.use(helmet());
 
 app.set("views", path.join(__dirname, "views"));
-app.set("view engine", "ejs");
+app.set("view engine", "pug");
 
 app.use(logger("dev"));
 app.use(express.json());
