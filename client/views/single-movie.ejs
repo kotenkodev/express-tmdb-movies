@@ -44,8 +44,8 @@
 	      </div>
 	      <div class="modal-body">
 			<p><strong>IMDB Link:</strong> <a href="https://www.imdb.com/title/<%= parsedData.imdb_id %>/" target="_blank">View on IMDB</a></p>
-			<p><strong>Budget:</strong> $<%= parsedData.budget.toLocaleString() %></p>
-			<p><strong>Revenue:</strong> $<%= parsedData.revenue.toLocaleString() %></p>
+				<p><strong>Budget:</strong> <%= parsedData.budget != null ? `$${parsedData.budget.toLocaleString()}` : "N/A" %></p>
+				<p><strong>Revenue:</strong> <%= parsedData.revenue != null ? `$${parsedData.revenue.toLocaleString()}` : "N/A" %></p>
 			<p><strong>Release Date:</strong> <%= parsedData.release_date %></p>
 			<p><strong>Production Companies:</strong></p>
 			<% if (parsedData.production_companies && parsedData.production_companies.length > 0) { %>
