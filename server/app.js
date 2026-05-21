@@ -9,7 +9,6 @@ const helmet = require("helmet");
 var indexRouter = require("./routes/index");
 var movieRouter = require("./routes/movie");
 var searchRouter = require("./routes/search");
-var docsRouter = require("./routes/docs");
 
 const apiKey = process.env.API_KEY;
 
@@ -17,7 +16,7 @@ var app = express();
 app.use(helmet());
 
 app.use((req, res, next) => {
-  if (req.path.startsWith("/docs")) {
+  if (req.path === "/") {
     return next();
   }
 
@@ -47,7 +46,6 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/", indexRouter);
 app.use("/movie", movieRouter);
 app.use("/search", searchRouter);
-app.use("/docs", docsRouter);
 
 app.use(function (req, res, next) {
   next(createError(404));
