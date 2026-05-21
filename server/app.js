@@ -6,6 +6,8 @@ var logger = require("morgan");
 const helmet = require("helmet");
 
 var indexRouter = require("./routes/index");
+var movieRouter = require("./routes/movie");
+var searchRouter = require("./routes/search");
 
 var app = express();
 app.use(helmet());
@@ -20,6 +22,8 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", indexRouter);
+app.use("/movie", movieRouter);
+app.use("/search", searchRouter);
 
 app.use(function (req, res, next) {
   next(createError(404));
