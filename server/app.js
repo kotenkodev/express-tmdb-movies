@@ -1,3 +1,4 @@
+require("dotenv").config();
 var createError = require("http-errors");
 var express = require("express");
 var path = require("path");
@@ -8,9 +9,31 @@ const helmet = require("helmet");
 var indexRouter = require("./routes/index");
 var movieRouter = require("./routes/movie");
 var searchRouter = require("./routes/search");
+var docsRouter = require("./routes/docs");
+
+const apiKey = process.env.API_KEY;
 
 var app = express();
 app.use(helmet());
+
+app.use((req, res, next) => {
+  if (req.path.startsWith("/docs")) {
+    return next();
+  }
+
+  if (
+    req.path.startsWith("/stylesheets") ||
+    req.path.startsWith("/javascripts") ||
+    req.path.startsWith("/images")
+  ) {
+    return next();
+  }
+
+  if (req.query.api_key != apiKey) {
+    return res.status(401).json({ message: "Invalid API key" });
+  }
+  next();
+});
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "pug");
@@ -24,6 +47,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/", indexRouter);
 app.use("/movie", movieRouter);
 app.use("/search", searchRouter);
+app.use("/docs", docsRouter);
 
 app.use(function (req, res, next) {
   next(createError(404));
