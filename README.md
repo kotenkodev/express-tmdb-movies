@@ -1,6 +1,8 @@
-# Movie Site Application (Express101)
+# Movie Site Application
 
-A full-stack movie database application built with Node.js and Express, featuring a MongoDB backend.
+A full-stack movie database application built with Node.js and Express, featuring a MongoDB backend. It can also be configured to fetch data directly from the official [The Movie Database (TMDB) API](https://www.themoviedb.org/documentation/api).
+
+---
 
 ## Project Structure
 
@@ -32,6 +34,7 @@ docker-compose up -d
 ```
 
 This will:
+
 - Start a MongoDB container.
 - Run `init-db.sh` to restore movie data from the `server/mongoData` directory into the `movieSite` database.
 
@@ -67,10 +70,21 @@ This will:
    npm install
    ```
 3. Create a `.env` file (if not present) and configure your variables:
+
+   **Option A: Local Backend (Recommended)**
+
    ```env
    API_KEY=123456789
    API_BASE_URL=http://127.0.0.1:8000
    ```
+
+   **Option B: External TMDB API**
+
+   ```env
+   API_KEY=YOUR_TMDB_API_KEY
+   API_BASE_URL=http://api.themoviedb.org/3
+   ```
+
 4. Start the application:
    ```bash
    npm start
@@ -80,6 +94,7 @@ This will:
 ## API Endpoints
 
 ### Movies
+
 - `GET /movie/now_playing`: Get popular movies (sorted by popularity score).
 - `GET /movie/top_rated`: Get top-rated movies.
 - `GET /movie/:movieId`: Get details for a specific movie.
@@ -87,10 +102,11 @@ This will:
 - `DELETE /movie/:movieId/rating`: Delete a movie rating.
 
 ### Search
+
 - `GET /search/movie?query=SEARCH_TERM`: Search for movies.
 - `GET /search/person?query=SEARCH_TERM`: Search for people.
 
-*Note: All API requests (except the root documentation) require an `api_key` query parameter.*
+_Note: All API requests (except the root documentation) require an `api_key` query parameter._
 
 ## Development
 
