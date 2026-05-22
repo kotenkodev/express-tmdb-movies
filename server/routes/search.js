@@ -1,10 +1,9 @@
 require("dotenv").config();
 var express = require("express");
-const request = require("request");
 var router = express.Router();
 
-const movies = require("../data/movies");
-const people = require("../data/people");
+const Movie = require("../models/Movie");
+const Person = require("../models/Person");
 
 function queryRequired(req, res, next) {
   const searchTerm = req.query.query;
@@ -18,29 +17,33 @@ function queryRequired(req, res, next) {
 
 router.use(queryRequired);
 
-router.get("/movie", function (req, res, next) {
-  const searchTerm = encodeURI(req.query.query);
+router.get("/movie", async function (req, res, next) {
+  const searchTerm = req.query.query;
 
-  const results = movies.filter((movies) => {
-    let found = false;
-    found = movies.overview.toLowerCase().includes(searchTerm.toLowerCase());
-    found =
-      found || movies.title.toLowerCase().includes(searchTerm.toLowerCase());
-    return found;
-  });
-
-  res.json({ results });
+  try {
+    const results = await Movie.find({
+      $or: [
+        { title: { $regex: searchTerm, $options: "i" } },
+        { overview: { $regex: searchTerm, $options: "i" } },
+      ],
+    });
+    res.json({ results });
+  } catch (err) {
+    next(err);
+  }
 });
 
-router.get("/person", function (req, res, next) {
-  const searchTerm = encodeURI(req.query.query);
+router.get("/person", async function (req, res, next) {
+  const searchTerm = req.query.query;
 
-  const results = people.filter((person) => {
-    let found = person.name.toLowerCase().includes(searchTerm.toLowerCase());
-    return found;
-  });
-
-  res.json({ results });
+  try {
+    const results = await Person.find({
+      name: { $regex: searchTerm, $options: "i" },
+    });
+    res.json({ results });
+  } catch (err) {
+    next(err);
+  }
 });
 
 module.exports = router;
