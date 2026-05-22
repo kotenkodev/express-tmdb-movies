@@ -1,46 +1,59 @@
 require("dotenv").config();
 var express = require("express");
-const request = require("request");
 var router = express.Router();
 
-const moviesDetails = require("../data/movieDetails");
-const movies = require("../data/movies");
+const Movie = require("../models/Movie");
+const MovieDetail = require("../models/MovieDetail");
 
 router.param("movieId", (req, res, next, movieId) => {
   console.log(`Movie with id ${movieId} was requested`);
   next();
 });
 
-router.get("/now_playing", function (req, res, next) {
-  const page = req.query.page || 1;
-  const limit = req.query.limit || 20;
-  console.log(page);
+router.get("/now_playing", async function (req, res, next) {
+  const page = parseInt(req.query.page) || 1;
+  const limit = parseInt(req.query.limit) || 20;
 
-  let results = movies.filter((movie) => movie.most_popular);
-  results = results.slice((page - 1) * limit, page * limit);
-  res.json({ results });
+  try {
+    const results = await Movie.find()
+      .sort({ popularity: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit);
+    res.json({ results });
+  } catch (err) {
+    next(err);
+  }
 });
 
-router.get("/top_rated", function (req, res, next) {
-  const page = req.query.page || 1;
-  const limit = req.query.limit || 20;
-  let results = moviesDetails.sort((a, b) => {
-    return b.vote_average - a.vote_average;
-  });
-  results = results.slice((page - 1) * limit, page * limit);
-  res.json({ results });
+router.get("/top_rated", async function (req, res, next) {
+  const page = parseInt(req.query.page) || 1;
+  const limit = parseInt(req.query.limit) || 20;
+
+  try {
+    const results = await MovieDetail.find()
+      .sort({ vote_average: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit);
+    res.json({ results });
+  } catch (err) {
+    next(err);
+  }
 });
 
-router.get("/:movieId", function (req, res, next) {
+router.get("/:movieId", async function (req, res, next) {
   const movieId = req.params.movieId;
 
-  const movie = moviesDetails.find((movie) => movie.id === parseInt(movieId));
+  try {
+    const movie = await MovieDetail.findOne({ id: parseInt(movieId) });
 
-  if (!movie) {
-    return res.status(404).json({ message: "Movie not found" });
+    if (!movie) {
+      return res.status(404).json({ message: "Movie not found" });
+    }
+
+    res.json(movie);
+  } catch (err) {
+    next(err);
   }
-
-  res.json(movie);
 });
 
 function requireJson(req, res, next) {
@@ -54,7 +67,6 @@ function requireJson(req, res, next) {
 
 router.post("/:movieId/rating", requireJson, function (req, res, next) {
   const movieId = req.params.movieId;
-
   const userRating = req.body.rating;
 
   if (userRating < 0.5 || userRating > 10) {
@@ -70,7 +82,6 @@ router.post("/:movieId/rating", requireJson, function (req, res, next) {
 
 router.delete("/:movieId/rating", requireJson, function (req, res, next) {
   const movieId = req.params.movieId;
-
   res.json({ message: `Rating for movie with id ${movieId} deleted.` });
 });
 
